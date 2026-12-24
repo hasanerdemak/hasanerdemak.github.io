@@ -1,46 +1,35 @@
-# Getting Started with Create React App
+# hasanerdemak.github.io
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My portfolio, set in a Turkish bath. Hold to pour out a bowl of light, watch the hall being built from it, then step through five projects. Particles gather over the marble and become a working model of each one. On the about page they become a photo, one point of it per particle.
 
-## Available Scripts
+```
+npm install
+npm run dev
+npm run build
+```
 
-In the project directory, you can run:
+| Path | Content |
+|---|---|
+| `src/App.tsx`, `src/content.ts` | The page and its text |
+| `src/useHall.ts` | Routes (`#home`, `#work/trim`, `#project/trim`, `#about`, `#contact`), keyboard, wheel and touch |
+| `src/engine/stage.ts` | Renderer, camera, exposure and quality levels |
+| `src/engine/room.ts` | The hall: baked light, wet floor, and the wave that builds it |
+| `src/engine/drops.ts` | The particles, simulated on the GPU |
+| `src/engine/forms/` | One file per model: each writes the position, size, colour and turn of its elements, and the particles settle on them |
+| `tools/room/` | The hall itself: a Blender script that models it, bakes daylight and lamps, and packs both |
+| `src/data/turkey.json` | Map built from the dataset of [AI-Logistics-Centers-Turkey-LP](https://github.com/hasanerdemak/AI-Logistics-Centers-Turkey-LP) |
+| `tools/portrait/` | Packs the photo and its depth into `public/images/portrait.webp` |
 
-### `npm start`
+To rebuild the hall (Blender 5.2, an RTX card, Python with Pillow):
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```
+cd tools/room
+blender -b --factory-startup -P room.py -- bake 176
+python encode.py ../../public/room
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+then copy `out/room.bin` and `out/room.json` to `public/room`.
 
-### `npm test`
+The entrance is inspired by [bricelab.dev](https://bricelab.dev) by Brice Deguigne, [described on Codrops](https://tympanus.net/codrops/2026/11/25/brice-deguigne-3d-portfolio/). All models, light and code here are my own.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+The build prerenders the page, so the text is there without JavaScript. Visitors without WebGL get the same page without the hall.
