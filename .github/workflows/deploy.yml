@@ -19,18 +19,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: "22.14.0"
+          node-version: "22.23.4"
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
 
       - name: Set Git Identity
         run: |
-          git config --global user.email "hasanerdemak@gmail.com"
-          git config --global user.name "Hasan Erdem AK"
+          git config --global user.email "70165677+hasanerdemak@users.noreply.github.com"
+          git config --global user.name "Hasan Erdem Ak"
 
       - name: Build Project
         run: npm run build
 
       - name: Deploy to GitHub Pages
-        run: npx gh-pages -d build --repo https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/hasanerdemak/hasanerdemak.github.io.git
+        run: npx --yes gh-pages -d dist --repo https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/hasanerdemak/hasanerdemak.github.io.git
