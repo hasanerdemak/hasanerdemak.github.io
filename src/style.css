@@ -509,11 +509,15 @@ input[type='range']::-moz-range-thumb {
     z-index: 4;
     inset: 0;
     display: flex;
+    /* Stretched, the sheet would end with the screen and lose its space at the bottom. */
+    align-items: flex-start;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--line) transparent;
     padding: 6rem var(--gutter) 3rem 57%;
+    /* Text fades out before it runs into the menu. */
+    mask-image: linear-gradient(transparent 4rem, #000 6rem);
   }
   & .side .sheet {
     width: 100%;
@@ -584,6 +588,9 @@ input[type='range']::-moz-range-thumb {
     }
     & .about {
       top: 50%;
+    }
+    & #contact {
+      padding-bottom: 6rem;
     }
     & .about .first {
       min-height: 0;
