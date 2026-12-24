@@ -142,7 +142,8 @@ export const others = [
 ]
 
 export const tools = [
-  ['AI agents', 'Claude Code plugins, skills and hooks, Codex, Antigravity, MCP servers, agent pipelines, tool calling, structured output, agent testing'],
+  ['AI agents', 'Agent orchestration, context engineering, MCP servers, tool calling, guardrails, evals, voice agents'],
+  ['AI coding tools', 'Claude Code plugins, skills and hooks, Codex, Antigravity'],
   ['Backend', 'C#, ASP.NET Core, EF Core, Node.js, Java, Spring Boot, Python'],
   ['Frontend and mobile', 'TypeScript, React, React Native, Kotlin'],
   ['Data', 'SQL Server, PostgreSQL, SQLite'],
