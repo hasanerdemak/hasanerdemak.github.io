@@ -16,7 +16,7 @@ export const role: Text = {
 
 export interface Project {
   id: string
-  name: string
+  name: Text
   tags: Text[]
   /** One line that says what it does. */
   line: Text
@@ -39,7 +39,7 @@ const internship: Text = { en: 'Internship', tr: 'Staj' }
 export const projects: Project[] = [
   {
     id: 'marsim',
-    name: 'MARSIM',
+    name: same('MARSIM'),
     tags: [{ en: 'Simulator', tr: 'Simülatör' }, internship],
     line: {
       en: 'A ship’s bridge simulator for training crews, and Turkey’s first home-grown one.',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
   },
   {
     id: 'metafuar',
-    name: 'MetaFuar',
+    name: same('MetaFuar'),
     tags: [same('VR'), same('Unity')],
     line: {
       en: 'A fairground in VR where visitors meet and talk.',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
   },
   {
     id: 'trim',
-    name: 'trim',
+    name: same('trim'),
     tags: [{ en: 'Plugin', tr: 'Eklenti' }, same('Claude Code')],
     line: {
       en: 'Reopens a long Claude Code session for a fraction of the cost.',
@@ -101,7 +101,7 @@ export const projects: Project[] = [
   },
   {
     id: 'freya',
-    name: 'Build the Builder',
+    name: same('Build the Builder'),
     tags: [same('Hackathon'), { en: 'AI agents', tr: 'AI agent’lar' }],
     line: {
       en: 'Reads a bank’s documents and builds its phone agent.',
@@ -117,7 +117,7 @@ export const projects: Project[] = [
   },
   {
     id: 'smart',
-    name: 'SMArt',
+    name: same('SMArt'),
     tags: [same('Web'), { en: 'Internal portal', tr: 'Kurum içi portal' }],
     line: {
       en: 'The portal where Securitas runs its security operations.',
@@ -136,7 +136,7 @@ export const projects: Project[] = [
   },
   {
     id: 'secfire',
-    name: 'Securitas Fire Services',
+    name: same('Securitas Fire Services'),
     tags: [{ en: 'Website', tr: 'Web sitesi' }],
     line: {
       en: 'The public website of the fire protection company.',
@@ -155,7 +155,7 @@ export const projects: Project[] = [
   },
   {
     id: 'freerun',
-    name: 'FreeRun',
+    name: same('FreeRun'),
     tags: [{ en: 'Game', tr: 'Oyun' }, same('Unity')],
     line: {
       en: 'First-person parkour game with wall running, rope swinging and shooting.',
@@ -177,7 +177,7 @@ export const projects: Project[] = [
   },
   {
     id: 'logistics',
-    name: 'Logistics map',
+    name: { en: 'Logistics map', tr: 'Lojistik Merkezi Yer Seçimi' },
     tags: [{ en: 'Optimisation', tr: 'Optimizasyon' }, { en: 'Linear program', tr: 'Doğrusal program' }],
     line: {
       en: 'Finds the cheapest places for logistics centres in Turkey.',
@@ -196,7 +196,7 @@ export const projects: Project[] = [
   },
   {
     id: 'lyrics',
-    name: 'Turkish lyrics classifier',
+    name: { en: 'Turkish lyrics classifier', tr: 'Türkçe Şarkı Sözü Sınıflandırıcı' },
     tags: [{ en: 'Machine learning', tr: 'Makine öğrenmesi' }, same('NLP')],
     line: {
       en: 'Predicts a song’s genre from its lyrics alone, with 0.77 accuracy.',
@@ -212,7 +212,7 @@ export const projects: Project[] = [
   },
   {
     id: 'lega',
-    name: 'LEGA',
+    name: same('LEGA'),
     tags: [same('Web'), internship],
     line: {
       en: 'A case management platform for corporate legal teams and law offices.',
@@ -231,7 +231,7 @@ export const projects: Project[] = [
   },
   {
     id: 'riscv',
-    name: 'RISC-V simulator',
+    name: { en: 'RISC-V simulator', tr: 'RISC-V Simülatörü' },
     tags: [{ en: 'Systems', tr: 'Sistem' }, same('Java')],
     line: {
       en: 'Runs RISC-V assembly and counts the cycles it takes.',
@@ -251,7 +251,7 @@ export const projects: Project[] = [
 export const products: (Project & { price?: Text })[] = [
   {
     id: 'mediovia',
-    name: 'MedioVia',
+    name: same('MedioVia'),
     tags: [{ en: 'Web app', tr: 'Web uygulaması' }, { en: 'Maps', tr: 'Harita' }],
     line: {
       en: 'Finds the fairest neighbourhood for a group to meet.',

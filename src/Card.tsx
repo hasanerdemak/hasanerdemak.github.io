@@ -11,7 +11,8 @@ export function Card({ project: p, price }: { project: Project; price?: Text }) 
   const dialog = useRef<HTMLDialogElement>(null)
   const shots = p.shots ?? 0
   const Visual = p.visual && visuals[p.visual]
-  const alt = shots > 1 ? t({ en: `${p.name}, ${at} of ${shots}`, tr: `${p.name}, ${at}. görsel, toplam ${shots}` }) : p.name
+  const name = t(p.name)
+  const alt = shots > 1 ? t({ en: `${name}, ${at} of ${shots}`, tr: `${name}, ${at}. görsel, toplam ${shots}` }) : name
   const step = (by: number) => setAt(((at - 1 + by + shots) % shots) + 1)
 
   return (
@@ -56,7 +57,7 @@ export function Card({ project: p, price }: { project: Project; price?: Text }) 
               <li key={tag.en}>{t(tag)}</li>
             ))}
           </ul>
-          <h3 id={`${p.id}-name`}>{p.name}</h3>
+          <h3 id={`${p.id}-name`}>{name}</h3>
           {price && <p className="price">{t(price)}</p>}
           <p className="line">{t(p.line)}</p>
           <p>{t(p.text)}</p>
@@ -83,7 +84,7 @@ export function Card({ project: p, price }: { project: Project; price?: Text }) 
         <dialog
           ref={dialog}
           className="viewer"
-          aria-label={p.name}
+          aria-label={name}
           onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
           onKeyDown={(e) => {
             if (shots < 2) return
