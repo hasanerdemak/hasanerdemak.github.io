@@ -968,16 +968,19 @@ footer .wrap {
     display: none;
   }
 
+  /* Sized by the screen, so three links and the button fit from 320px up. */
   header {
-    padding-left: 1.25rem;
+    gap: 2.5vw;
+    padding-left: 4vw;
+    font-size: clamp(0.8125rem, 3.7vw, 1rem);
   }
 
   header nav {
-    gap: 1.25rem;
+    gap: calc(10vw - 1.5rem);
   }
 
   header .go {
-    padding-inline: 1.1rem;
+    padding-inline: 2.8vw;
   }
 
   .stats li {
