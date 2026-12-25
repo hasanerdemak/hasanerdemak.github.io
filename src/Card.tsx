@@ -1,15 +1,17 @@
 import { useRef, useState } from 'react'
 import type { Project } from './content'
+import { useText, type Text } from './lang'
 import { visuals } from './visuals'
 
 const shot = (id: string, n: number, width: 640 | 1280) => `/images/projects/${id}-${n}-${width}.webp`
 
-export function Card({ project: p, price }: { project: Project; price?: string }) {
+export function Card({ project: p, price }: { project: Project; price?: Text }) {
+  const t = useText()
   const [at, setAt] = useState(1)
   const dialog = useRef<HTMLDialogElement>(null)
   const shots = p.shots ?? 0
   const Visual = p.visual && visuals[p.visual]
-  const alt = shots > 1 ? `${p.name}, ${at} of ${shots}` : p.name
+  const alt = shots > 1 ? t({ en: `${p.name}, ${at} of ${shots}`, tr: `${p.name}, ${at}. görsel, toplam ${shots}` }) : p.name
   const step = (by: number) => setAt(((at - 1 + by + shots) % shots) + 1)
 
   return (
@@ -20,7 +22,7 @@ export function Card({ project: p, price }: { project: Project; price?: string }
         <div className="card-media">
           {Visual && <Visual />}
           {shots > 0 && (
-            <button type="button" className="shot" aria-label={`Enlarge ${alt}`} onClick={() => dialog.current?.showModal()}>
+            <button type="button" className="shot" aria-label={t({ en: `Enlarge ${alt}`, tr: `Büyüt: ${alt}` })} onClick={() => dialog.current?.showModal()}>
               <img
                 src={shot(p.id, at, 1280)}
                 srcSet={`${shot(p.id, at, 640)} 640w, ${shot(p.id, at, 1280)} 1280w`}
@@ -35,7 +37,13 @@ export function Card({ project: p, price }: { project: Project; price?: string }
           {shots > 1 && (
             <div className="thumbs">
               {Array.from({ length: shots }, (_, i) => (
-                <button key={i} type="button" aria-label={`Show picture ${i + 1} of ${shots}`} aria-pressed={at === i + 1} onClick={() => setAt(i + 1)}>
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={t({ en: `Show picture ${i + 1} of ${shots}`, tr: `${i + 1}. görseli göster, toplam ${shots}` })}
+                  aria-pressed={at === i + 1}
+                  onClick={() => setAt(i + 1)}
+                >
                   <img src={shot(p.id, i + 1, 640)} alt="" width={64} height={48} loading="lazy" />
                 </button>
               ))}
@@ -45,18 +53,18 @@ export function Card({ project: p, price }: { project: Project; price?: string }
         <div className="card-text">
           <ul className="tags">
             {p.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
+              <li key={tag.en}>{t(tag)}</li>
             ))}
           </ul>
           <h3 id={`${p.id}-name`}>{p.name}</h3>
-          {price && <p className="price">{price}</p>}
-          <p className="line">{p.line}</p>
-          <p>{p.text}</p>
+          {price && <p className="price">{t(price)}</p>}
+          <p className="line">{t(p.line)}</p>
+          <p>{t(p.text)}</p>
           <dl>
             {p.facts.map(([name, value]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{value}</dd>
+              <div key={name.en}>
+                <dt>{t(name)}</dt>
+                <dd>{t(value)}</dd>
               </div>
             ))}
           </dl>
@@ -64,7 +72,7 @@ export function Card({ project: p, price }: { project: Project; price?: string }
             <p className="row">
               {p.sources.map(([href, text]) => (
                 <a key={href} href={href}>
-                  {text}
+                  {t(text)}
                 </a>
               ))}
             </p>
@@ -88,18 +96,16 @@ export function Card({ project: p, price }: { project: Project; price?: string }
             {shots > 1 && (
               <>
                 <button type="button" onClick={() => step(-1)}>
-                  Previous
+                  {t({ en: 'Previous', tr: 'Önceki' })}
                 </button>
-                <span>
-                  {at} of {shots}
-                </span>
+                <span>{t({ en: `${at} of ${shots}`, tr: `${at} / ${shots}` })}</span>
                 <button type="button" onClick={() => step(1)}>
-                  Next
+                  {t({ en: 'Next', tr: 'Sonraki' })}
                 </button>
               </>
             )}
             <button type="button" onClick={() => dialog.current?.close()}>
-              Close
+              {t({ en: 'Close', tr: 'Kapat' })}
             </button>
           </div>
         </dialog>

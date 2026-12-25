@@ -1,13 +1,17 @@
-import { readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { render, structuredData } from '../node_modules/.prerender/prerender.js'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { pages } from '../node_modules/.prerender/prerender.js'
 
-const file = 'dist/index.html'
-let html = readFileSync(file, 'utf8')
-const fill = (marker, value) => {
-  if (!html.includes(marker)) throw new Error(`${file} has no ${marker}`)
-  html = html.replace(marker, () => value)
+const template = readFileSync('dist/index.html', 'utf8')
+for (const { lang, path, head, app } of pages) {
+  let html = template
+  const fill = (marker, value) => {
+    if (!html.includes(marker)) throw new Error(`dist/index.html has no ${marker}`)
+    html = html.replace(marker, () => value)
+  }
+  fill('<html lang="en">', `<html lang="${lang}">`)
+  fill('</head>', `  ${head}\n  </head>`)
+  fill('<!--app-->', app)
+  mkdirSync(`dist${path}`, { recursive: true })
+  writeFileSync(`dist${path}index.html`, html)
 }
-fill('<!--app-->', render())
-fill('</head>', `  <script type="application/ld+json">${structuredData()}</script>\n  </head>`)
-writeFileSync(file, html)
 rmSync('node_modules/.prerender', { recursive: true })

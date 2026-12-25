@@ -1,17 +1,27 @@
-import { useEffect, useState } from 'react'
+import { use, useEffect, useState } from 'react'
 import { Card } from './Card'
 import { Contact } from './Contact'
 import { icons, jobs, links, portrait, products, projects, role, services, stats, tools } from './content'
+import { LangContext, paths, useText, type Lang, type Text } from './lang'
 import { useReveal } from './useReveal'
 
-const menu = [
-  ...(products.length ? [['#products', 'Products']] : []),
-  ...(services.length ? [['#services', 'Services']] : []),
-  ['#projects', 'Projects'],
-  ['#about', 'About'],
+const headings = {
+  products: { en: 'Products', tr: 'Ürünler' },
+  services: { en: 'Services', tr: 'Hizmetler' },
+  projects: { en: 'Projects', tr: 'Projeler' },
+} satisfies Record<string, Text>
+
+const menu: [string, Text][] = [
+  ...(products.length ? [['#products', headings.products] as [string, Text]] : []),
+  ...(services.length ? [['#services', headings.services] as [string, Text]] : []),
+  ['#projects', headings.projects],
+  ['#about', { en: 'About', tr: 'Hakkımda' }],
 ]
 
-function Stat({ value, unit, label }: (typeof stats)[number]) {
+const contactMe: Text = { en: 'Contact me', tr: 'Bana yazın' }
+
+function Stat({ value, unit, label }: Omit<(typeof stats)[number], 'label'> & { label: string }) {
+  const lang = use(LangContext)
   const [shown, setShown] = useState(value)
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -27,30 +37,32 @@ function Stat({ value, unit, label }: (typeof stats)[number]) {
   }, [value])
   return (
     <li>
-      <strong>
-        {shown}
-        {unit}
-      </strong>
+      <strong>{lang === 'tr' && unit === '%' ? `%${shown}` : `${shown}${unit ?? ''}`}</strong>
       {label}
     </li>
   )
 }
 
 function Hero() {
+  const t = useText()
   return (
     <section className="hero" id="home">
       <div className="wrap hero-grid">
         <div className="hello">
           <h1>
-            <span>Hi, I’m Hasan. I build</span> <strong>web, mobile and SaaS products.</strong>
+            <span>{t({ en: 'Hi, I’m Hasan. I build', tr: 'Merhaba, ben Hasan.' })}</span>{' '}
+            <strong>{t({ en: 'web, mobile and SaaS products.', tr: 'Web, mobil ve SaaS ürünleri geliştiriyorum.' })}</strong>
           </h1>
-          <p>{role}. Some of what I build is for people, some for AI agents.</p>
+          <p>
+            {t(role)}.{' '}
+            {t({ en: 'Some of what I build is for people, some for AI agents.', tr: 'Geliştirdiklerimin bir kısmı insanlar için, bir kısmı AI agent’lar için.' })}
+          </p>
           <p className="row">
             <a className="go" href="#contact">
-              Contact me
+              {t(contactMe)}
             </a>
             <a className="go quiet" href="#projects">
-              See my work
+              {t({ en: 'See my work', tr: 'Projelerime göz atın' })}
             </a>
           </p>
         </div>
@@ -60,7 +72,7 @@ function Hero() {
           </div>
           <ul className="stats">
             {stats.map((s) => (
-              <Stat key={s.label} {...s} />
+              <Stat key={s.label.en} {...s} label={t(s.label)} />
             ))}
           </ul>
         </div>
@@ -77,9 +89,10 @@ const employers: [string, number, number][] = [
 ]
 
 function Employers() {
+  const t = useText()
   return (
     <section className="employers wrap" data-reveal aria-labelledby="employers-title">
-      <h2 id="employers-title">Where I’ve worked</h2>
+      <h2 id="employers-title">{t({ en: 'Where I’ve worked', tr: 'Çalıştığım şirketler' })}</h2>
       <ul>
         <li>Solarity AI</li>
         <li>Outlier</li>
@@ -94,26 +107,34 @@ function Employers() {
 }
 
 function About() {
+  const t = useText()
   return (
     <section id="about" className="wrap">
-      <h2 data-reveal>About me</h2>
+      <h2 data-reveal>{t({ en: 'About me', tr: 'Hakkımda' })}</h2>
       <div className="bento">
         <div className="panel me" data-reveal>
           <h3>Hasan Erdem Ak</h3>
           <p>
-            I’m an engineering manager and lead software engineer at Solarity AI. I use C#/.NET and Node.js on the backend, and TypeScript with React or React Native on the
-            front.
+            {t({
+              en: 'I’m an engineering manager and lead software engineer at Solarity AI. I use C#/.NET and Node.js on the backend, and TypeScript with React or React Native on the front.',
+              tr: 'Solarity AI’da mühendislik yöneticisi ve lider yazılım mühendisiyim. Backend’de C#/.NET ve Node.js, frontend’de React veya React Native ile TypeScript kullanıyorum.',
+            })}
           </p>
-          <p>Before that I co-led a team of nine at Siren, planning the work, reviewing code and mentoring junior developers.</p>
-          <p>Computer engineering at TOBB ETU, 2018 to 2023.</p>
+          <p>
+            {t({
+              en: 'Before that I co-led a team of nine at Siren, planning the work, reviewing code and mentoring junior developers.',
+              tr: 'Öncesinde Siren’de dokuz kişilik bir ekibin liderliğini paylaştım. İşleri planladım, kod incelemesi yaptım ve junior geliştiricilere mentorluk ettim.',
+            })}
+          </p>
+          <p>{t({ en: 'Computer engineering at TOBB ETU, 2018 to 2023.', tr: 'TOBB ETÜ, bilgisayar mühendisliği, 2018-2023.' })}</p>
           <p className="row">
             <a href={links.linkedin}>LinkedIn</a>
             <a href={links.github}>GitHub</a>
-            <a href={links.cv}>CV (PDF)</a>
+            <a href={links.cv}>{t({ en: 'CV (PDF)', tr: 'CV (İngilizce, PDF)' })}</a>
           </p>
         </div>
         <div className="panel stack" data-reveal>
-          <h3>Tools I use</h3>
+          <h3>{t({ en: 'Tools I use', tr: 'Kullandığım araçlar' })}</h3>
           <ul className="icons">
             {icons.map(([id, name]) => (
               <li key={id}>
@@ -124,26 +145,26 @@ function About() {
           </ul>
           <dl>
             {tools.map(([name, list]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{list}</dd>
+              <div key={name.en}>
+                <dt>{t(name)}</dt>
+                <dd>{t(list)}</dd>
               </div>
             ))}
           </dl>
         </div>
         <div className="panel jobs" data-reveal>
-          <h3>Experience</h3>
+          <h3>{t({ en: 'Experience', tr: 'Deneyim' })}</h3>
           <ol>
             {[...jobs].reverse().map((job) => (
               <li key={job.company}>
                 <h4>
                   {job.company}
-                  {job.present && <span className="now">Present</span>}
+                  {job.present && <span className="now">{t({ en: 'Present', tr: 'Devam ediyor' })}</span>}
                 </h4>
-                <p className="when">{job.period}</p>
+                <p className="when">{t(job.period)}</p>
                 <div>
-                  <p>{job.role}</p>
-                  {job.text && <p className="what">{job.text}</p>}
+                  <p>{t(job.role)}</p>
+                  {job.text && <p className="what">{t(job.text)}</p>}
                 </div>
               </li>
             ))}
@@ -154,7 +175,27 @@ function About() {
   )
 }
 
-export function App() {
+/** Names the other language in that language, for people who can't read this one. */
+function LangSwitch() {
+  const other = use(LangContext) === 'en' ? 'tr' : 'en'
+  const name: Text = { en: 'EN, English', tr: 'TR, Türkçe' }
+  return (
+    <a className="lang" href={paths[other]} lang={other} hrefLang={other} aria-label={name[other]}>
+      {other.toUpperCase()}
+    </a>
+  )
+}
+
+export function App({ lang }: { lang: Lang }) {
+  return (
+    <LangContext value={lang}>
+      <Page />
+    </LangContext>
+  )
+}
+
+function Page() {
+  const t = useText()
   useReveal()
   return (
     <>
@@ -162,23 +203,26 @@ export function App() {
         <a className="name" href="#home">
           Hasan Erdem Ak
         </a>
-        <nav aria-label="Main">
+        <nav aria-label={t({ en: 'Main', tr: 'Ana menü' })}>
           {menu.map(([href, name]) => (
             <a key={href} href={href}>
-              {name}
+              {t(name)}
             </a>
           ))}
         </nav>
-        <a className="go" href="#contact">
-          Contact me
-        </a>
+        <div className="actions">
+          <LangSwitch />
+          <a className="go" href="#contact">
+            {t(contactMe)}
+          </a>
+        </div>
       </header>
       <main>
         <Hero />
         <Employers />
         {products.length > 0 && (
           <section id="products" className="wrap">
-            <h2 data-reveal>Products</h2>
+            <h2 data-reveal>{t(headings.products)}</h2>
             <div className="cards">
               {products.map((p) => (
                 <Card key={p.id} project={p} price={p.price} />
@@ -188,20 +232,20 @@ export function App() {
         )}
         {services.length > 0 && (
           <section id="services" className="wrap">
-            <h2 data-reveal>Services</h2>
+            <h2 data-reveal>{t(headings.services)}</h2>
             <ul className="services">
               {services.map((s) => (
-                <li key={s.name} className="panel" data-reveal>
-                  <h3>{s.name}</h3>
-                  <p>{s.text}</p>
-                  {s.price && <p className="price">{s.price}</p>}
+                <li key={s.name.en} className="panel" data-reveal>
+                  <h3>{t(s.name)}</h3>
+                  <p>{t(s.text)}</p>
+                  {s.price && <p className="price">{t(s.price)}</p>}
                 </li>
               ))}
             </ul>
           </section>
         )}
         <section id="projects" className="wrap">
-          <h2 data-reveal>Projects</h2>
+          <h2 data-reveal>{t(headings.projects)}</h2>
           <div className="cards">
             {projects.map((p) => (
               <Card key={p.id} project={p} />
@@ -220,7 +264,7 @@ export function App() {
           <p className="row">
             <a href={links.linkedin}>LinkedIn</a>
             <a href={links.github}>GitHub</a>
-            <a href="#home">Back to top</a>
+            <a href="#home">{t({ en: 'Back to top', tr: 'Başa dön' })}</a>
           </p>
         </div>
       </footer>

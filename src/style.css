@@ -182,6 +182,18 @@ header nav a {
   padding-block: 0.6rem;
 }
 
+header .actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The padding makes two letters wide enough to tap. */
+header .lang {
+  padding: 0.6rem;
+  font-weight: 600;
+}
+
 header a:not(.go):hover {
   color: var(--sky);
 }
@@ -963,14 +975,17 @@ footer .wrap {
   }
 }
 
-@media (max-width: 599px) {
+@media (max-width: 767px) {
   .name {
     display: none;
   }
+}
 
-  /* Sized by the screen, so three links and the button fit from 320px up. */
+@media (max-width: 599px) {
+  /* Sized by the screen, so three links, the language switch and the button fit from 320px up. */
   header {
-    gap: 2.5vw;
+    gap: 0;
+    width: 95%;
     padding-left: 4vw;
     font-size: clamp(0.8125rem, 3.7vw, 1rem);
   }
@@ -979,8 +994,21 @@ footer .wrap {
     gap: calc(10vw - 1.5rem);
   }
 
+  header .actions {
+    gap: 0;
+  }
+
+  header .lang {
+    padding-inline: calc(5vw - 0.7rem);
+  }
+
   header .go {
     padding-inline: 2.8vw;
+  }
+
+  /* "geliştiriyorum." is wider than a small screen at the size the English line has. */
+  .hero h1 strong:lang(tr) {
+    font-size: min(1.45em, 12.9vw);
   }
 
   .stats li {
@@ -1046,6 +1074,12 @@ footer .wrap {
 
   .stack dl div {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .stats li {
+    max-width: 56%;
   }
 }
 
