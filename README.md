@@ -32,4 +32,4 @@ python tools/images/optimize.py <project id> <image>...
 chrome --headless --no-pdf-header-footer --print-to-pdf=public/Hasan_Erdem_Ak_CV.pdf tools/cv/cv.html
 ```
 
-The build prerenders the page, so the text is there without JavaScript.
+The build prerenders the page, so the text is there without JavaScript. It also writes the structured data about me (`src/prerender.tsx`). A new page needs its own entry in `public/sitemap.xml`.
