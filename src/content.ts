@@ -222,3 +222,5 @@ export const icons = [
   ['unity', 'Unity'],
   ['git', 'Git'],
 ]
+
+export const ciProbe: number = "deliberate type error";
