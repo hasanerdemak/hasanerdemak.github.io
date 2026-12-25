@@ -5,6 +5,8 @@ export const links = {
   cv: '/Hasan_Erdem_Ak_CV.pdf',
 }
 
+export const portrait = '/images/portrait.webp'
+
 export const role = 'Engineering manager and lead software engineer in Ankara'
 
 export interface Project {

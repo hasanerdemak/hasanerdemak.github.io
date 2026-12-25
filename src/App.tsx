@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Card } from './Card'
 import { Contact } from './Contact'
-import { icons, jobs, links, products, projects, role, services, stats, tools } from './content'
+import { icons, jobs, links, portrait, products, projects, role, services, stats, tools } from './content'
 import { useReveal } from './useReveal'
 
 const menu = [
@@ -56,7 +56,7 @@ function Hero() {
         </div>
         <div className="orb">
           <div className="orb-clip">
-            <img src="/images/portrait.webp" alt="Hasan Erdem Ak" width={531} height={434} />
+            <img src={portrait} alt="Hasan Erdem Ak" width={531} height={434} />
           </div>
           <ul className="stats">
             {stats.map((s) => (
