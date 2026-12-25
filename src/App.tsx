@@ -213,7 +213,10 @@ function Page() {
         <div className="actions">
           <LangSwitch />
           <a className="go" href="#contact">
-            {t(contactMe)}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18v12H3zM3 7l9 6 9-6" />
+            </svg>
+            <span>{t(contactMe)}</span>
           </a>
         </div>
       </header>
