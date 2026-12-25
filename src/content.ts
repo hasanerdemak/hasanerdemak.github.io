@@ -1,3 +1,5 @@
+import { same, type Text } from './lang'
+
 export const links = {
   github: 'https://github.com/hasanerdemak',
   linkedin: 'https://www.linkedin.com/in/hasan-erdem-ak/',
@@ -5,207 +7,361 @@ export const links = {
   cv: '/Hasan_Erdem_Ak_CV.pdf',
 }
 
-export const role = 'Engineering manager and lead software engineer in Ankara'
+export const portrait = '/images/portrait.webp'
+
+export const role: Text = {
+  en: 'Engineering manager and lead software engineer in Ankara',
+  tr: 'Ankara’da mühendislik yöneticisi ve lider yazılım mühendisiyim',
+}
 
 export interface Project {
   id: string
-  name: string
-  tags: string[]
+  name: Text
+  tags: Text[]
   /** One line that says what it does. */
-  line: string
-  text: string
-  facts: [string, string][]
-  sources: [string, string][]
+  line: Text
+  text: Text
+  facts: [Text, Text][]
+  sources: [string, Text][]
   /** How many screenshots tools/images/optimize.py wrote for it. */
   shots?: number
   /** Drawn in src/visuals.tsx, for projects without a screen to show. */
   visual?: 'trim' | 'freya' | 'riscv'
 }
 
+const where: Text = { en: 'Where', tr: 'Şirket' }
+const madeWith: Text = { en: 'Made with', tr: 'Teknolojiler' }
+const type: Text = { en: 'Type', tr: 'Tür' }
+const team: Text = { en: 'Team', tr: 'Ekip' }
+const source: Text = { en: 'Source', tr: 'Kaynak kodu' }
+const internship: Text = { en: 'Internship', tr: 'Staj' }
+
 export const projects: Project[] = [
   {
     id: 'marsim',
-    name: 'MARSIM',
-    tags: ['Simulator', 'Internship'],
-    line: 'A ship’s bridge simulator for training crews, and Turkey’s first home-grown one.',
-    text: 'I built navigation and engine control panels that talked to the simulation over UDP.',
-    facts: [['Where', 'SimBT, 2021'], ['Role', 'Full-stack developer intern'], ['Made with', 'C#, WPF']],
+    name: same('MARSIM'),
+    tags: [{ en: 'Simulator', tr: 'Simülatör' }, internship],
+    line: {
+      en: 'A ship’s bridge simulator for training crews, and Turkey’s first home-grown one.',
+      tr: 'Mürettebat eğitimi için bir gemi köprüüstü simülatörü ve Türkiye’nin bu alandaki ilk yerli ürünü.',
+    },
+    text: {
+      en: 'I built navigation and engine control panels that talked to the simulation over UDP.',
+      tr: 'Simülasyonla UDP üzerinden haberleşen seyir ve makine kontrol panelleri geliştirdim.',
+    },
+    facts: [
+      [where, same('SimBT, 2021')],
+      [{ en: 'Role', tr: 'Görev' }, { en: 'Full-stack developer intern', tr: 'Stajyer full-stack geliştirici' }],
+      [madeWith, same('C#, WPF')],
+    ],
     sources: [],
     shots: 10,
   },
   {
     id: 'metafuar',
-    name: 'MetaFuar',
-    tags: ['VR', 'Unity'],
-    line: 'A fairground in VR where visitors meet and talk.',
-    text: 'It has voice chat, product stands, a race track and a bowling alley.',
-    facts: [['Type', 'Graduation project'], ['Team', 'Five people'], ['Made with', 'Unity']],
-    sources: [['https://github.com/TOBB-ETU-Seniors/MetaFuar', 'Source'], ['https://www.youtube.com/watch?v=HPDZl7QPJkE', 'Watch the video']],
+    name: same('MetaFuar'),
+    tags: [same('VR'), same('Unity')],
+    line: {
+      en: 'A fairground in VR where visitors meet and talk.',
+      tr: 'Ziyaretçilerin buluşup konuştuğu bir VR fuar alanı.',
+    },
+    text: {
+      en: 'It has voice chat, product stands, a race track and a bowling alley.',
+      tr: 'İçinde sesli sohbet, ürün stantları, yarış pisti ve bowling salonu var.',
+    },
+    facts: [
+      [type, { en: 'Graduation project', tr: 'Bitirme projesi' }],
+      [team, { en: 'Five people', tr: 'Beş kişi' }],
+      [madeWith, same('Unity')],
+    ],
+    sources: [
+      ['https://github.com/TOBB-ETU-Seniors/MetaFuar', source],
+      ['https://www.youtube.com/watch?v=HPDZl7QPJkE', { en: 'Watch the video', tr: 'Videoyu izle' }],
+    ],
     shots: 8,
   },
   {
     id: 'trim',
-    name: 'trim',
-    tags: ['Plugin', 'Claude Code'],
-    line: 'Reopens a long Claude Code session for a fraction of the cost.',
-    text: 'When the prompt cache of a session has expired, the next message pays for the whole conversation again. trim keeps every message word for word and drops the tool output.',
-    facts: [['Type', 'Claude Code plugin'], ['Part of', 'agent-toolkit']],
-    sources: [['https://github.com/hasanerdemak/agent-toolkit/tree/HEAD/plugins/trim', 'Source and cost estimates']],
+    name: same('trim'),
+    tags: [{ en: 'Plugin', tr: 'Eklenti' }, same('Claude Code')],
+    line: {
+      en: 'Reopens a long Claude Code session for a fraction of the cost.',
+      tr: 'Uzun bir Claude Code oturumunu çok daha düşük maliyetle yeniden açar.',
+    },
+    text: {
+      en: 'When the prompt cache of a session has expired, the next message pays for the whole conversation again. trim keeps every message word for word and drops the tool output.',
+      tr: 'Bir oturumun prompt cache’inin süresi dolunca, sonraki mesajda bütün konuşmanın ücreti yeniden ödenir. trim her mesajı kelimesi kelimesine korur, tool çıktılarını atar.',
+    },
+    facts: [
+      [type, { en: 'Claude Code plugin', tr: 'Claude Code eklentisi' }],
+      [{ en: 'Part of', tr: 'Repo' }, same('agent-toolkit')],
+    ],
+    sources: [['https://github.com/hasanerdemak/agent-toolkit/tree/HEAD/plugins/trim', { en: 'Source and cost estimates', tr: 'Kaynak kodu ve maliyet tahminleri' }]],
     visual: 'trim',
   },
   {
     id: 'freya',
-    name: 'Build the Builder',
-    tags: ['Hackathon', 'AI agents'],
-    line: 'Reads a bank’s documents and builds its phone agent.',
-    text: 'My entry for the Freya hackathon. It goes from a folder of documents to a phone agent that takes calls, with no manual step.',
-    facts: [['Type', 'Hackathon entry']],
-    sources: [['https://github.com/hasanerdemak/freya-build-the-builder', 'Source']],
+    name: same('Build the Builder'),
+    tags: [same('Hackathon'), { en: 'AI agents', tr: 'AI agent’lar' }],
+    line: {
+      en: 'Reads a bank’s documents and builds its phone agent.',
+      tr: 'Bir bankanın belgelerini okuyup telefon agent’ını oluşturur.',
+    },
+    text: {
+      en: 'My entry for the Freya hackathon. It goes from a folder of documents to a phone agent that takes calls, with no manual step.',
+      tr: 'Freya hackathon’una bu projeyle katıldım. Bir klasör dolusu belgeyle başlar, çağrılara cevap veren bir telefon agent’ıyla biter. Arada elle yapılan bir adım yok.',
+    },
+    facts: [[type, { en: 'Hackathon entry', tr: 'Hackathon projesi' }]],
+    sources: [['https://github.com/hasanerdemak/freya-build-the-builder', source]],
     visual: 'freya',
   },
   {
     id: 'smart',
-    name: 'SMArt',
-    tags: ['Web', 'Internal portal'],
-    line: 'The portal where Securitas runs its security operations.',
-    text: 'Office staff record and report their work in it, and field staff document their tasks. I worked on the back end and the front end.',
-    facts: [['Where', 'Siren, 2023 to 2026'], ['Made with', 'ASP.NET Core, React, TypeScript']],
+    name: same('SMArt'),
+    tags: [same('Web'), { en: 'Internal portal', tr: 'Kurum içi portal' }],
+    line: {
+      en: 'The portal where Securitas runs its security operations.',
+      tr: 'Securitas’ın güvenlik operasyonlarını yürüttüğü portal.',
+    },
+    text: {
+      en: 'Office staff record and report their work in it, and field staff document their tasks. I worked on the back end and the front end.',
+      tr: 'Ofis çalışanları işlerini burada kaydedip raporlar, saha çalışanları da görevlerini belgeler. Hem backend hem frontend tarafında çalıştım.',
+    },
+    facts: [
+      [where, { en: 'Siren, 2023 to 2026', tr: 'Siren, 2023-2026' }],
+      [madeWith, same('ASP.NET Core, React, TypeScript')],
+    ],
     sources: [],
     shots: 1,
   },
   {
     id: 'secfire',
-    name: 'Securitas Fire Services',
-    tags: ['Website'],
-    line: 'The public website of the fire protection company.',
-    text: 'I tightened its Content-Security-Policy, upgraded Bootstrap and jQuery, improved the interface and maintained the server.',
-    facts: [['Where', 'Siren'], ['Made with', 'HTML, CSS, Bootstrap, jQuery']],
-    sources: [['https://securitasitfaiye.com/index.htm', 'Visit the website']],
+    name: same('Securitas Fire Services'),
+    tags: [{ en: 'Website', tr: 'Web sitesi' }],
+    line: {
+      en: 'The public website of the fire protection company.',
+      tr: 'Yangından korunma şirketinin herkese açık web sitesi.',
+    },
+    text: {
+      en: 'I tightened its Content-Security-Policy, upgraded Bootstrap and jQuery, improved the interface and maintained the server.',
+      tr: 'Content-Security-Policy kurallarını sıkılaştırdım, Bootstrap ve jQuery sürümlerini yükselttim, arayüzü iyileştirdim ve sunucunun bakımını yaptım.',
+    },
+    facts: [
+      [where, same('Siren')],
+      [madeWith, same('HTML, CSS, Bootstrap, jQuery')],
+    ],
+    sources: [['https://securitasitfaiye.com/index.htm', { en: 'Visit the website', tr: 'Siteye git' }]],
     shots: 1,
   },
   {
     id: 'freerun',
-    name: 'FreeRun',
-    tags: ['Game', 'Unity'],
-    line: 'First-person parkour game with wall running, rope swinging and shooting.',
-    text: 'I built the weapons, the menus and the medium level.',
-    facts: [['Team', 'Three people'], ['Made with', 'Unity, C#']],
-    sources: [['https://github.com/hasanerdemak/FreeRunGame', 'Source'], ['https://drive.google.com/file/d/1w6Fumg_bztKazIWO-Vp5HttaIYb8-Fnt/view', 'Download']],
+    name: same('FreeRun'),
+    tags: [{ en: 'Game', tr: 'Oyun' }, same('Unity')],
+    line: {
+      en: 'First-person parkour game with wall running, rope swinging and shooting.',
+      tr: 'Duvarda koştuğunuz, iple sallandığınız ve ateş ettiğiniz birinci şahıs parkur oyunu.',
+    },
+    text: {
+      en: 'I built the weapons, the menus and the medium level.',
+      tr: 'Silahları, menüleri ve orta zorluktaki bölümü ben yaptım.',
+    },
+    facts: [
+      [team, { en: 'Three people', tr: 'Üç kişi' }],
+      [madeWith, same('Unity, C#')],
+    ],
+    sources: [
+      ['https://github.com/hasanerdemak/FreeRunGame', source],
+      ['https://drive.google.com/file/d/1w6Fumg_bztKazIWO-Vp5HttaIYb8-Fnt/view', { en: 'Download', tr: 'İndir' }],
+    ],
     shots: 7,
   },
   {
     id: 'logistics',
-    name: 'Logistics map',
-    tags: ['Optimisation', 'Linear program'],
-    line: 'Finds the cheapest places for logistics centres in Turkey.',
-    text: 'A linear program that weighs rent, staff and transport against each other. The cheapest plan opens 27 of the 154 candidate sites.',
-    facts: [['Demand', '769 cities and districts'], ['Candidates', '154 sites']],
-    sources: [['https://github.com/hasanerdemak/AI-Logistics-Centers-Turkey-LP', 'Source and report']],
+    name: { en: 'Logistics map', tr: 'Lojistik Merkezi Yer Seçimi' },
+    tags: [{ en: 'Optimisation', tr: 'Optimizasyon' }, { en: 'Linear program', tr: 'Doğrusal program' }],
+    line: {
+      en: 'Finds the cheapest places for logistics centres in Turkey.',
+      tr: 'Türkiye’de lojistik merkezi açmak için en ucuz yerleri bulur.',
+    },
+    text: {
+      en: 'A linear program that weighs rent, staff and transport against each other. The cheapest plan opens 27 of the 154 candidate sites.',
+      tr: 'Kira, personel ve taşıma maliyetlerini birbirine karşı tartan bir doğrusal program. En ucuz plan, 154 aday noktanın 27’sinde merkez açıyor.',
+    },
+    facts: [
+      [{ en: 'Demand', tr: 'Talep' }, { en: '769 cities and districts', tr: '769 il ve ilçe' }],
+      [{ en: 'Candidates', tr: 'Adaylar' }, { en: '154 sites', tr: '154 nokta' }],
+    ],
+    sources: [['https://github.com/hasanerdemak/AI-Logistics-Centers-Turkey-LP', { en: 'Source and report', tr: 'Kaynak kodu ve rapor' }]],
     shots: 3,
   },
   {
     id: 'lyrics',
-    name: 'Turkish lyrics classifier',
-    tags: ['Machine learning', 'NLP'],
-    line: 'Predicts a song’s genre from its lyrics alone, with 0.77 accuracy.',
-    text: 'Built by two of us, corpus included.',
-    facts: [['Made with', 'Python, Bi-LSTM, Random Forest']],
-    sources: [['https://github.com/hasanerdemak/NLP-Music-Genre-Classification', 'Source']],
+    name: { en: 'Turkish lyrics classifier', tr: 'Türkçe Şarkı Sözü Sınıflandırıcı' },
+    tags: [{ en: 'Machine learning', tr: 'Makine öğrenmesi' }, same('NLP')],
+    line: {
+      en: 'Predicts a song’s genre from its lyrics alone, with 0.77 accuracy.',
+      tr: 'Bir şarkının türünü yalnızca sözlerine bakarak 0,77 doğrulukla tahmin eder.',
+    },
+    text: {
+      en: 'Built by two of us, corpus included.',
+      tr: 'Korpusu da dahil, iki kişi hazırladık.',
+    },
+    facts: [[madeWith, same('Python, Bi-LSTM, Random Forest')]],
+    sources: [['https://github.com/hasanerdemak/NLP-Music-Genre-Classification', source]],
     shots: 1,
   },
   {
     id: 'lega',
-    name: 'LEGA',
-    tags: ['Web', 'Internship'],
-    line: 'A case management platform for corporate legal teams and law offices.',
-    text: 'I built Angular screens on top of its Spring microservices.',
-    facts: [['Where', 'Innova, 2022'], ['Made with', 'Angular, TypeScript, Spring']],
+    name: same('LEGA'),
+    tags: [same('Web'), internship],
+    line: {
+      en: 'A case management platform for corporate legal teams and law offices.',
+      tr: 'Şirketlerin hukuk ekipleri ve hukuk büroları için dava yönetimi platformu.',
+    },
+    text: {
+      en: 'I built Angular screens on top of its Spring microservices.',
+      tr: 'Spring mikroservislerinin üzerine Angular ekranları geliştirdim.',
+    },
+    facts: [
+      [where, same('Innova, 2022')],
+      [madeWith, same('Angular, TypeScript, Spring')],
+    ],
     sources: [],
     shots: 1,
   },
   {
     id: 'riscv',
-    name: 'RISC-V simulator',
-    tags: ['Systems', 'Java'],
-    line: 'Runs RISC-V assembly and counts the cycles it takes.',
-    text: 'It also compares two processor configurations on the same program.',
-    facts: [['Made with', 'Java']],
-    sources: [['https://github.com/hasanerdemak/RISC-V-Simulator', 'Source']],
+    name: { en: 'RISC-V simulator', tr: 'RISC-V Simülatörü' },
+    tags: [{ en: 'Systems', tr: 'Sistem' }, same('Java')],
+    line: {
+      en: 'Runs RISC-V assembly and counts the cycles it takes.',
+      tr: 'RISC-V assembly kodunu çalıştırır ve kaç çevrim sürdüğünü sayar.',
+    },
+    text: {
+      en: 'It also compares two processor configurations on the same program.',
+      tr: 'Ayrıca aynı programı iki işlemci yapılandırmasında karşılaştırır.',
+    },
+    facts: [[madeWith, same('Java')]],
+    sources: [['https://github.com/hasanerdemak/RISC-V-Simulator', source]],
     visual: 'riscv',
   },
 ]
 
-/** Products for sale. The section and its menu link stay hidden while this is empty. */
-export const products: (Project & { price: string })[] = []
+/** The section and its menu link stay hidden while this is empty. */
+export const products: (Project & { price?: Text })[] = [
+  {
+    id: 'mediovia',
+    name: same('MedioVia'),
+    tags: [{ en: 'Web app', tr: 'Web uygulaması' }, { en: 'Maps', tr: 'Harita' }],
+    line: {
+      en: 'Finds the fairest neighbourhood for a group to meet.',
+      tr: 'Bir grubun buluşması için en adil semti bulur.',
+    },
+    text: {
+      en: 'Two to five people enter where they start, by car or on foot. It works out every trip on the city’s real roads and suggests up to three areas that keep the longest one short. I built the back end and the front end.',
+      tr: 'İki ila beş kişi, nereden yola çıkacağını ve arabayla mı yürüyerek mi geleceğini girer. MedioVia her yolculuğu şehrin gerçek yolları üzerinden hesaplar, en uzun yolculuğu kısa tutan en fazla üç bölge önerir. Backend’i de frontend’i de ben geliştirdim.',
+    },
+    facts: [
+      [{ en: 'Cities', tr: 'Şehirler' }, { en: 'Istanbul, Ankara, Izmir, Bursa, Antalya, Konya, Adana', tr: 'İstanbul, Ankara, İzmir, Bursa, Antalya, Konya, Adana' }],
+      [{ en: 'Access', tr: 'Erişim' }, { en: 'Free, no account', tr: 'Ücretsiz, hesap gerekmiyor' }],
+      [madeWith, same('ASP.NET Core, React, TypeScript')],
+    ],
+    sources: [['https://mediovia.com', { en: 'Open MedioVia', tr: 'MedioVia’yı aç' }]],
+    shots: 3,
+  },
+]
 
 /** The section and its menu link stay hidden while this is empty. */
-export const services: { name: string; text: string; price?: string }[] = []
+export const services: { name: Text; text: Text; price?: Text }[] = []
 
-export const stats: { value: number; unit: string; label: string }[] = [
-  { value: 70, unit: '+', label: 'Modules in one portal' },
-  { value: 80, unit: '%', label: 'Off API response times' },
-  { value: 9, unit: '', label: 'People in the team I co-led' },
-  { value: 15, unit: '', label: 'Ship simulator panels' },
+export const stats: { value: number; unit?: '+' | '%'; label: Text }[] = [
+  { value: 70, unit: '+', label: { en: 'Modules in one portal', tr: 'Tek portalda modül' } },
+  { value: 80, unit: '%', label: { en: 'Off API response times', tr: 'Daha kısa API yanıt süresi' } },
+  { value: 9, label: { en: 'People in the team I co-led', tr: 'Kişilik ekipte ortak liderlik' } },
+  { value: 15, label: { en: 'Ship simulator panels', tr: 'Gemi simülatörü paneli' } },
 ]
 
 export interface Job {
   company: string
-  role: string
-  period: string
+  role: Text
+  period: Text
   /** Shown with a Present badge. */
   present?: boolean
-  text: string
+  text?: Text
 }
 
 /** Oldest first. */
 export const jobs: Job[] = [
   {
     company: 'SimBT',
-    role: 'Full-stack developer intern',
-    period: 'May to September 2021',
-    text: 'Fifteen navigation and engine control panels for the MARSIM ship simulator, in C# and WPF.',
+    role: { en: 'Full-stack developer intern', tr: 'Stajyer full-stack geliştirici' },
+    period: { en: 'May to September 2021', tr: 'Mayıs - Eylül 2021' },
+    text: {
+      en: 'Fifteen navigation and engine control panels for the MARSIM ship simulator, in C# and WPF.',
+      tr: 'MARSIM gemi simülatörü için C# ve WPF ile on beş seyir ve makine kontrol paneli.',
+    },
   },
   {
     company: 'Innova',
-    role: 'Front-end developer intern',
-    period: 'January to April 2022',
-    text: 'Angular screens for LEGA, a case management platform for corporate legal teams, on top of Spring microservices.',
+    role: { en: 'Front-end developer intern', tr: 'Stajyer frontend geliştirici' },
+    period: { en: 'January to April 2022', tr: 'Ocak - Nisan 2022' },
+    text: {
+      en: 'Angular screens for LEGA, a case management platform for corporate legal teams, on top of Spring microservices.',
+      tr: 'Şirketlerin hukuk ekipleri için dava yönetimi platformu olan LEGA’da, Spring mikroservislerinin üzerine Angular ekranları.',
+    },
   },
   {
     company: 'Bumper',
-    role: 'Back-end developer intern',
-    period: 'September to December 2022',
-    text: 'Two admin panel modules in Django, and a CSV import that checks every field before it reaches the database.',
+    role: { en: 'Back-end developer intern', tr: 'Stajyer backend geliştirici' },
+    period: { en: 'September to December 2022', tr: 'Eylül - Aralık 2022' },
+    text: {
+      en: 'Two admin panel modules in Django, and a CSV import that checks every field before it reaches the database.',
+      tr: 'Django ile iki yönetim paneli modülü ve her alanı veritabanına yazılmadan önce kontrol eden bir CSV içe aktarma özelliği.',
+    },
   },
   {
     company: 'Siren IT Solutions',
-    role: 'Full-stack developer and assistant team leader',
-    period: 'October 2023 to February 2026',
-    text: 'Worked on an internal portal for Securitas: 70+ modules in ASP.NET Core and React. Cut API response times by 80% and co-led a team of nine.',
+    role: { en: 'Full-stack developer and assistant team leader', tr: 'Full-stack geliştirici ve takım lideri yardımcısı' },
+    period: { en: 'October 2023 to February 2026', tr: 'Ekim 2023 - Şubat 2026' },
+    text: {
+      en: 'Worked on an internal portal for Securitas: 70+ modules in ASP.NET Core and React. Cut API response times by 80% and co-led a team of nine.',
+      tr: 'Securitas’ın kurum içi portalında çalıştım: ASP.NET Core ve React ile 70’ten fazla modül. API yanıt sürelerini %80 kısalttım ve dokuz kişilik bir ekibin liderliğini paylaştım.',
+    },
   },
   {
     company: 'Outlier',
-    role: 'Software engineer for AI training',
-    period: 'Since December 2024, freelance',
+    role: { en: 'Software engineer for AI training', tr: 'Yapay zekâ eğitimi için yazılım mühendisi' },
+    period: { en: 'Since December 2024, freelance', tr: 'Aralık 2024’ten beri, freelance' },
     present: true,
-    text: 'Reviewing and rewriting the code that AI models are trained on, in Next.js, React and TypeScript.',
+    text: {
+      en: 'Reviewing and rewriting the code that AI models are trained on, in Next.js, React and TypeScript.',
+      tr: 'Yapay zekâ modellerinin eğitildiği Next.js, React ve TypeScript kodlarını inceliyor ve yeniden yazıyorum.',
+    },
   },
   {
     company: 'Solarity AI',
-    role: 'Engineering manager and lead software engineer',
-    period: 'Since December 2025, part-time',
+    role: { en: 'Engineering manager and lead software engineer', tr: 'Mühendislik yöneticisi ve lider yazılım mühendisi' },
+    period: { en: 'Since December 2025, part-time', tr: 'Aralık 2025’ten beri, yarı zamanlı' },
     present: true,
-    text: '',
   },
 ]
 
-export const tools = [
-  ['AI agents', 'Agent orchestration, context engineering, MCP servers, tool calling, guardrails, evals, voice agents'],
-  ['AI coding tools', 'Claude Code plugins, skills and hooks, Codex, Antigravity'],
-  ['Backend', 'C#, ASP.NET Core, EF Core, Node.js, Java, Spring Boot, Python'],
-  ['Frontend and mobile', 'TypeScript, React, React Native, Kotlin'],
-  ['Data', 'SQL Server, PostgreSQL, SQLite'],
-  ['Everyday', 'Git, Azure DevOps, Postman, Swagger'],
+export const tools: [Text, Text][] = [
+  [
+    { en: 'AI agents', tr: 'AI agent’lar' },
+    {
+      en: 'Agent orchestration, context engineering, MCP servers, tool calling, guardrails, evals, voice agents',
+      tr: 'Agent orkestrasyonu, context engineering, MCP server’lar, tool calling, guardrail’ler, eval’ler, sesli agent’lar',
+    },
+  ],
+  [
+    { en: 'AI coding tools', tr: 'AI kodlama araçları' },
+    { en: 'Claude Code plugins, skills and hooks, Codex, Antigravity', tr: 'Claude Code eklentileri, skill’leri ve hook’ları, Codex, Antigravity' },
+  ],
+  [same('Backend'), same('C#, ASP.NET Core, EF Core, Node.js, Java, Spring Boot, Python')],
+  [{ en: 'Frontend and mobile', tr: 'Frontend ve mobil' }, same('TypeScript, React, React Native, Kotlin')],
+  [{ en: 'Data', tr: 'Veri' }, same('SQL Server, PostgreSQL, SQLite')],
+  [{ en: 'Everyday', tr: 'Günlük kullanım' }, same('Git, Azure DevOps, Postman, Swagger')],
 ]
 
 export const icons = [
