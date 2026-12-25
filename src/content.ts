@@ -272,7 +272,50 @@ export const products: (Project & { price?: Text })[] = [
 ]
 
 /** The section and its menu link stay hidden while this is empty. */
-export const services: { name: Text; text: Text; price?: Text }[] = []
+export const services: { name: Text; text: Text; price?: Text }[] = [
+  {
+    name: { en: 'AI integration', tr: 'Yapay zekâ entegrasyonu' },
+    text: {
+      en: 'I add AI to the software and internal systems your company already uses, for work like reading documents, searching and answering questions.',
+      tr: 'Belge okuma, arama ve soru cevaplama gibi işler için şirketinizin kullandığı yazılımlara ve kurum içi sistemlere yapay zekâ eklerim.',
+    },
+  },
+  {
+    name: { en: 'AI for business processes', tr: 'İş süreçlerinde yapay zekâ' },
+    text: {
+      en: 'We work out together which tasks take up most of your team’s time. I automate the steps where AI helps, and tell you where it doesn’t.',
+      tr: 'Ekibinizin zamanını en çok hangi işlerin aldığını birlikte çıkarırız. Yapay zekânın işe yaradığı adımları otomatikleştirir, yaramadığı yerleri de söylerim.',
+    },
+  },
+  {
+    name: { en: 'AI agent consulting', tr: 'AI agent danışmanlığı' },
+    text: {
+      en: 'I help you decide which agent to use for which job, and show your team how to work with them.',
+      tr: 'Hangi işte hangi agent’ı kullanacağınıza karar vermenize yardım eder, ekibinize agent’larla nasıl çalışacağını gösteririm.',
+    },
+  },
+  {
+    name: { en: 'Agent setup and configuration', tr: 'Agent kurulumu ve yapılandırması' },
+    text: {
+      en: 'I connect agents to your tools and data, and set their instructions, permissions and limits. If no ready-made agent fits, I build one.',
+      tr: 'Agent’ları araçlarınıza ve verilerinize bağlar; talimatlarını, yetkilerini ve sınırlarını ayarlarım. Hazır bir agent işinizi görmüyorsa size özel geliştiririm.',
+    },
+  },
+  {
+    name: { en: 'Web and mobile development', tr: 'Web ve mobil uygulama geliştirme' },
+    text: {
+      en: 'I build web apps, mobile apps and SaaS products, from the first idea to launch.',
+      tr: 'İlk fikirden yayına kadar web uygulaması, mobil uygulama ve SaaS ürünü geliştiririm.',
+    },
+  },
+  {
+    name: { en: 'Improving existing software', tr: 'Mevcut yazılımı iyileştirme' },
+    text: {
+      en: 'I add features to a system you already run, speed up its slow parts and maintain it.',
+      tr: 'Kullandığınız sisteme yeni özellikler ekler, yavaş kalan yerlerini hızlandırır ve bakımını yaparım.',
+    },
+  },
+]
 
 export const stats: { value: number; unit?: '+' | '%'; label: Text }[] = [
   { value: 70, unit: '+', label: { en: 'Modules in one portal', tr: 'Tek portalda modül' } },
