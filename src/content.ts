@@ -135,8 +135,23 @@ export const projects: Project[] = [
   },
 ]
 
-/** Products for sale. The section and its menu link stay hidden while this is empty. */
-export const products: (Project & { price: string })[] = []
+/** The section and its menu link stay hidden while this is empty. */
+export const products: (Project & { price?: string })[] = [
+  {
+    id: 'mediovia',
+    name: 'MedioVia',
+    tags: ['Web app', 'Maps'],
+    line: 'Finds the fairest neighbourhood for a group to meet.',
+    text: 'Two to five people enter where they start, by car or on foot. It works out every trip on the city’s real roads and suggests up to three areas that keep the longest one short. I built the back end and the front end.',
+    facts: [
+      ['Cities', 'Istanbul, Ankara, Izmir, Bursa, Antalya, Konya, Adana'],
+      ['Access', 'Free, no account'],
+      ['Made with', 'ASP.NET Core, React, TypeScript'],
+    ],
+    sources: [['https://mediovia.com', 'Open MedioVia']],
+    shots: 3,
+  },
+]
 
 /** The section and its menu link stay hidden while this is empty. */
 export const services: { name: string; text: string; price?: string }[] = []
