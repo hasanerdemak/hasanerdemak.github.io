@@ -1,4 +1,4 @@
-import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/manrope/wght.css'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
 import './style.css'
