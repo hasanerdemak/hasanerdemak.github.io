@@ -276,43 +276,43 @@ export const services: { name: Text; text: Text; price?: Text }[] = [
   {
     name: { en: 'AI integration', tr: 'Yapay zekâ entegrasyonu' },
     text: {
-      en: 'I add AI to the software and internal systems your company already uses, for work like reading documents, searching and answering questions.',
-      tr: 'Belge okuma, arama ve soru cevaplama gibi işler için şirketinizin kullandığı yazılımlara ve kurum içi sistemlere yapay zekâ eklerim.',
+      en: 'I integrate AI into the software your company already uses. That could mean adding document analysis to an internal portal or making it easier to find answers in company resources.',
+      tr: 'Şirketinizin kullandığı yazılımlara yapay zekâ özellikleri eklerim. Örneğin, kurum içi portalınızda belgeleri incelemeyi veya şirket kaynaklarında yanıt bulmayı kolaylaştırırım.',
     },
   },
   {
-    name: { en: 'AI for business processes', tr: 'İş süreçlerinde yapay zekâ' },
+    name: { en: 'Workflow automation with AI', tr: 'Yapay zekâ ile iş akışı otomasyonu' },
     text: {
-      en: 'We work out together which tasks take up most of your team’s time. I automate the steps where AI helps, and tell you where it doesn’t.',
-      tr: 'Ekibinizin zamanını en çok hangi işlerin aldığını birlikte çıkarırız. Yapay zekânın işe yaradığı adımları otomatikleştirir, yaramadığı yerleri de söylerim.',
+      en: 'I review your workflows with your team to find where routine work takes up time. I use AI to automate suitable steps, such as sorting incoming requests and routing them to the right team.',
+      tr: 'Ekibinizle birlikte iş akışlarınızı inceleyip zaman alan rutin işleri belirlerim. Gelen talepleri sınıflandırma ve ilgili ekibe yönlendirme gibi uygun adımları yapay zekâ ile otomatikleştiririm.',
     },
   },
   {
     name: { en: 'AI agent consulting', tr: 'AI agent danışmanlığı' },
     text: {
-      en: 'I help you decide which agent to use for which job, and show your team how to work with them.',
-      tr: 'Hangi işte hangi agent’ı kullanacağınıza karar vermenize yardım eder, ekibinize agent’larla nasıl çalışacağını gösteririm.',
+      en: 'I help your team decide where an AI agent would be useful and choose the right tools. We work through real tasks so the team knows how to use the agent and review its output.',
+      tr: 'Ekibinizin hangi işlerde AI agent kullanabileceğini belirlemesine ve uygun araçları seçmesine yardımcı olurum. Agent kullanımını ve ürettiği sonuçların nasıl kontrol edileceğini ekibinizin kendi işleri üzerinden gösteririm.',
     },
   },
   {
-    name: { en: 'Agent setup and configuration', tr: 'Agent kurulumu ve yapılandırması' },
+    name: { en: 'AI agent setup and configuration', tr: 'AI agent kurulumu ve yapılandırması' },
     text: {
-      en: 'I connect agents to your tools and data, and set their instructions, permissions and limits. If no ready-made agent fits, I build one.',
-      tr: 'Agent’ları araçlarınıza ve verilerinize bağlar; talimatlarını, yetkilerini ve sınırlarını ayarlarım. Hazır bir agent işinizi görmüyorsa size özel geliştiririm.',
+      en: 'I connect agents to the tools and data they need, then configure their instructions and access permissions. If your workflow needs a custom agent, I build one.',
+      tr: 'Agent’ları kullanacakları araçlara ve veri kaynaklarına bağlar, talimatlarını ve erişim yetkilerini yapılandırırım. İş akışınız gerektiriyorsa size özel bir agent geliştiririm.',
     },
   },
   {
     name: { en: 'Web and mobile development', tr: 'Web ve mobil uygulama geliştirme' },
     text: {
-      en: 'I build web apps, mobile apps and SaaS products, from the first idea to launch.',
-      tr: 'İlk fikirden yayına kadar web uygulaması, mobil uygulama ve SaaS ürünü geliştiririm.',
+      en: 'I build web and mobile apps, including SaaS products. I help define the first version, then develop and launch it.',
+      tr: 'Web uygulamaları, mobil uygulamalar ve SaaS ürünleri geliştiririm. İlk sürümün kapsamını birlikte belirler, ürünü geliştirip yayına alırım.',
     },
   },
   {
     name: { en: 'Improving existing software', tr: 'Mevcut yazılımı iyileştirme' },
     text: {
-      en: 'I add features to a system you already run, speed up its slow parts and maintain it.',
-      tr: 'Kullandığınız sisteme yeni özellikler ekler, yavaş kalan yerlerini hızlandırır ve bakımını yaparım.',
+      en: 'I add new features to your existing software, investigate performance issues and handle maintenance.',
+      tr: 'Kullandığınız yazılıma yeni özellikler ekler, performans sorunlarının nedenini bulup giderir ve bakımını üstlenirim.',
     },
   },
 ]
