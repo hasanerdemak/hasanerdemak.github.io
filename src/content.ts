@@ -272,7 +272,50 @@ export const products: (Project & { price?: Text })[] = [
 ]
 
 /** The section and its menu link stay hidden while this is empty. */
-export const services: { name: Text; text: Text; price?: Text }[] = []
+export const services: { name: Text; text: Text; price?: Text }[] = [
+  {
+    name: { en: 'AI integration', tr: 'Yapay zekâ entegrasyonu' },
+    text: {
+      en: 'I integrate AI into the software your company already uses. That could mean adding document analysis to an internal portal or making it easier to find answers in company resources.',
+      tr: 'Şirketinizin kullandığı yazılımlara yapay zekâ özellikleri eklerim. Örneğin, kurum içi portalınızda belgeleri incelemeyi veya şirket kaynaklarında yanıt bulmayı kolaylaştırırım.',
+    },
+  },
+  {
+    name: { en: 'Workflow automation with AI', tr: 'Yapay zekâ ile iş akışı otomasyonu' },
+    text: {
+      en: 'I review your workflows with your team to find where routine work takes up time. I use AI to automate suitable steps, such as sorting incoming requests and routing them to the right team.',
+      tr: 'Ekibinizle birlikte iş akışlarınızı inceleyip zaman alan rutin işleri belirlerim. Gelen talepleri sınıflandırma ve ilgili ekibe yönlendirme gibi uygun adımları yapay zekâ ile otomatikleştiririm.',
+    },
+  },
+  {
+    name: { en: 'AI agent consulting', tr: 'AI agent danışmanlığı' },
+    text: {
+      en: 'I help your team decide where an AI agent would be useful and choose the right tools. We work through real tasks so the team knows how to use the agent and review its output.',
+      tr: 'Ekibinizin hangi işlerde AI agent kullanabileceğini belirlemesine ve uygun araçları seçmesine yardımcı olurum. Agent kullanımını ve ürettiği sonuçların nasıl kontrol edileceğini ekibinizin kendi işleri üzerinden gösteririm.',
+    },
+  },
+  {
+    name: { en: 'AI agent setup and configuration', tr: 'AI agent kurulumu ve yapılandırması' },
+    text: {
+      en: 'I connect agents to the tools and data they need, then configure their instructions and access permissions. If your workflow needs a custom agent, I build one.',
+      tr: 'Agent’ları kullanacakları araçlara ve veri kaynaklarına bağlar, talimatlarını ve erişim yetkilerini yapılandırırım. İş akışınız gerektiriyorsa size özel bir agent geliştiririm.',
+    },
+  },
+  {
+    name: { en: 'Web and mobile development', tr: 'Web ve mobil uygulama geliştirme' },
+    text: {
+      en: 'I build web and mobile apps, including SaaS products. I help define the first version, then develop and launch it.',
+      tr: 'Web uygulamaları, mobil uygulamalar ve SaaS ürünleri geliştiririm. İlk sürümün kapsamını birlikte belirler, ürünü geliştirip yayına alırım.',
+    },
+  },
+  {
+    name: { en: 'Improving existing software', tr: 'Mevcut yazılımı iyileştirme' },
+    text: {
+      en: 'I add new features to your existing software, investigate performance issues and handle maintenance.',
+      tr: 'Kullandığınız yazılıma yeni özellikler ekler, performans sorunlarının nedenini bulup giderir ve bakımını üstlenirim.',
+    },
+  },
+]
 
 export const stats: { value: number; unit?: '+' | '%'; label: Text }[] = [
   { value: 70, unit: '+', label: { en: 'Modules in one portal', tr: 'Tek portalda modül' } },
