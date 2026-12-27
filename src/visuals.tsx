@@ -1,31 +1,24 @@
-import { use } from 'react'
-import { LangContext, same, useText, type Text } from './lang'
+import { useText, type Text } from './lang'
 
-const costs: [Text, number][] = [
-  [{ en: 'Do nothing', tr: 'Olduğu gibi' }, 3.2],
-  [same('/compact'), 2.32],
-  [{ en: 'Idle compaction', tr: 'Boşta sıkıştırma' }, 0.8],
-  [same('/trim'), 0.54],
+const plugins: [string, Text][] = [
+  ['trim', { en: 'Reopens a large session cheaply after a long break', tr: 'Uzun aradan sonra büyük bir oturumu ucuza yeniden açar' }],
+  ['git-guard', { en: 'Blocks staging everything, skipped hooks and committed secrets', tr: 'Her şeyi stage’lemeyi, hook atlamayı ve secret commit’lemeyi engeller' }],
+  ['markdown-to-pdf', { en: 'Turns a Markdown file into a professional PDF', tr: 'Markdown dosyasını profesyonel bir PDF’e çevirir' }],
+  ['cache-clock', { en: 'Shows how long the prompt cache still lives', tr: 'Prompt cache’in ne kadar süresi kaldığını gösterir' }],
+  ['telegram-notify', { en: 'Sends a Telegram message when a long task finishes', tr: 'Uzun bir iş bitince Telegram’dan haber verir' }],
 ]
 
-function Trim() {
+function Toolkit() {
   const t = useText()
-  const dollars = new Intl.NumberFormat(use(LangContext), { style: 'currency', currency: 'USD' })
   return (
-    <figure className="drawing costs">
-      <figcaption>{t({ en: 'First message after a break, 400k token session', tr: 'Aradan sonraki ilk mesaj, 400 bin token’lık oturum' })}</figcaption>
-      <dl>
-        {costs.map(([name, cost]) => (
-          <div key={name.en}>
-            <dt>{t(name)}</dt>
-            <dd>
-              <i style={{ width: `${(cost / costs[0][1]) * 100}%` }} />
-              <span>{dollars.format(cost)}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </figure>
+    <ul className="drawing plugins">
+      {plugins.map(([name, what]) => (
+        <li key={name}>
+          <a href={`https://github.com/hasanerdemak/agent-toolkit/tree/HEAD/plugins/${name}`}>{name}</a>
+          <span>{t(what)}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -82,4 +75,4 @@ function RiscV() {
   )
 }
 
-export const visuals = { trim: Trim, freya: Freya, riscv: RiscV }
+export const visuals = { toolkit: Toolkit, freya: Freya, riscv: RiscV }

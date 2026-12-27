@@ -26,7 +26,7 @@ export interface Project {
   /** How many screenshots tools/images/optimize.py wrote for it. */
   shots?: number
   /** Drawn in src/visuals.tsx, for projects without a screen to show. */
-  visual?: 'trim' | 'freya' | 'riscv'
+  visual?: 'toolkit' | 'freya' | 'riscv'
 }
 
 const where: Text = { en: 'Where', tr: 'Şirket' }
@@ -81,23 +81,20 @@ export const projects: Project[] = [
     shots: 8,
   },
   {
-    id: 'trim',
-    name: same('trim'),
-    tags: [{ en: 'Plugin', tr: 'Eklenti' }, same('Claude Code')],
+    id: 'agent-toolkit',
+    name: same('agent-toolkit'),
+    tags: [{ en: 'Plugins', tr: 'Eklentiler' }, same('Claude Code')],
     line: {
-      en: 'Reopens a long Claude Code session for a fraction of the cost.',
-      tr: 'Uzun bir Claude Code oturumunu çok daha düşük maliyetle yeniden açar.',
+      en: 'Plugins and tools I build for working with coding agents.',
+      tr: 'Coding agent’larla çalışırken kullanmak için geliştirdiğim eklenti ve araçlar.',
     },
     text: {
-      en: 'When the prompt cache of a session has expired, the next message pays for the whole conversation again. trim keeps every message word for word and drops the tool output.',
-      tr: 'Bir oturumun prompt cache’inin süresi dolunca, sonraki mesajda bütün konuşmanın ücreti yeniden ödenir. trim her mesajı kelimesi kelimesine korur, tool çıktılarını atar.',
+      en: 'Each plugin installs on its own from inside Claude Code.',
+      tr: 'Her eklenti Claude Code içinden tek başına kurulabilir.',
     },
-    facts: [
-      [type, { en: 'Claude Code plugin', tr: 'Claude Code eklentisi' }],
-      [{ en: 'Part of', tr: 'Repo' }, same('agent-toolkit')],
-    ],
-    sources: [['https://github.com/hasanerdemak/agent-toolkit/tree/HEAD/plugins/trim', { en: 'Source and cost estimates', tr: 'Kaynak kodu ve maliyet tahminleri' }]],
-    visual: 'trim',
+    facts: [[type, { en: 'Claude Code plugins', tr: 'Claude Code eklentileri' }]],
+    sources: [['https://github.com/hasanerdemak/agent-toolkit', source]],
+    visual: 'toolkit',
   },
   {
     id: 'freya',

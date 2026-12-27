@@ -551,57 +551,27 @@ dt {
   background-size: 32px 32px;
 }
 
-.costs {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.1rem;
-  padding: 1.25rem 1.75rem;
-}
-
-.costs figcaption {
-  color: #d5deec;
-  font-size: 0.9375rem;
-}
-
-.costs dl {
+.plugins {
   display: grid;
-  gap: 0.7rem;
+  align-content: center;
+  gap: 0.65rem;
+  padding: 1.25rem 1.5rem;
 }
 
-.costs dl div {
+.plugins li {
   display: grid;
-  grid-template-columns: 8.25rem 1fr;
-  align-items: center;
+  line-height: 1.35;
 }
 
-.costs dt {
+.plugins a {
+  justify-self: start;
   color: var(--ink);
-  font-size: 0.9375rem;
-}
-
-.costs dd {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding-right: 3.75rem;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
-.costs dd span {
-  margin-right: -3.75rem;
-}
-
-.costs i {
-  height: 1.5rem;
-  border-radius: 5px;
-  background: rgb(72 132 255 / 0.5);
-  transform-origin: left;
-}
-
-.costs div:last-child i {
-  background: #ffffff;
+.plugins span {
+  color: #d5deec;
+  font-size: 0.875rem;
 }
 
 .drawing circle {
@@ -1071,27 +1041,8 @@ footer .wrap {
     grid-template-columns: repeat(5, 1fr);
   }
 
-  .costs {
-    gap: 0.5rem;
+  .plugins {
     padding: 0.75rem 1rem;
-  }
-
-  .costs figcaption,
-  .costs dt,
-  .costs dd {
-    font-size: 0.8125rem;
-  }
-
-  .costs dl {
-    gap: 0.35rem;
-  }
-
-  .costs dl div {
-    grid-template-columns: 6.75rem 1fr;
-  }
-
-  .costs i {
-    height: 1.1rem;
   }
 
   .program {
@@ -1234,14 +1185,6 @@ footer .wrap {
   .js .card:not([data-seen]) .card-text > * {
     opacity: 0;
     transform: translateY(1.5rem);
-  }
-
-  .costs i {
-    transition: transform 1.2s 0.5s var(--ease);
-  }
-
-  .js .card:not([data-seen]) .costs i {
-    transform: scaleX(0);
   }
 
   .flow {
